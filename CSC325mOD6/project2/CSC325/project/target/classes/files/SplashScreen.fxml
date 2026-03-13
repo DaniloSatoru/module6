@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.csc325_firebase_webview_auth.view.SplashController"
+           prefWidth="640" prefHeight="400"
+           styleClass="splash-root"
+           stylesheets="@../Splash.css">
+
+    <!-- Background decorative circles -->
+    <Circle radius="220" styleClass="bg-circle-1"
+            StackPane.alignment="BOTTOM_LEFT" translateX="-60" translateY="80"/>
+    <Circle radius="150" styleClass="bg-circle-2"
+            StackPane.alignment="TOP_RIGHT" translateX="40" translateY="-40"/>
+    <Circle radius="80" styleClass="bg-circle-3"
+            StackPane.alignment="TOP_LEFT" translateX="80" translateY="60"/>
+
+    <!-- Main content -->
+    <VBox alignment="CENTER" spacing="18" styleClass="content-box">
+
+        <!-- Logo ring -->
+        <StackPane styleClass="logo-ring" prefWidth="100" prefHeight="100">
+            <Circle radius="50" styleClass="logo-circle-outer"/>
+            <Circle radius="40" styleClass="logo-circle-inner"/>
+            <Label text="FSC" styleClass="logo-text"/>
+        </StackPane>
+
+        <!-- Title -->
+        <VBox alignment="CENTER" spacing="4">
+            <Label text="FULL STACK PROJECT" styleClass="splash-title"/>
+            <Label text="CSC325  ·  Student Records System" styleClass="splash-subtitle"/>
+        </VBox>
+
+        <!-- Progress bar -->
+        <VBox alignment="CENTER" spacing="6" prefWidth="340">
+            <ProgressBar fx:id="progressBar" prefWidth="340" prefHeight="8"
+                         styleClass="splash-progress" progress="0.0"/>
+            <Label fx:id="statusLabel" text="Initializing…" styleClass="splash-status"/>
+        </VBox>
+
+    </VBox>
+
+    <!-- Version label -->
+    <Label text="v1.0.0" styleClass="version-label" StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin><Insets bottom="12" right="16"/></StackPane.margin>
+    </Label>
+
+</StackPane>

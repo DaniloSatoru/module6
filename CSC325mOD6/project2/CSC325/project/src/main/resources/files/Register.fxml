@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.csc325_firebase_webview_auth.view.RegisterController"
+           prefWidth="420" prefHeight="600"
+           stylesheets="@../Splash.css"
+           styleClass="auth-root">
+
+    <VBox alignment="CENTER" spacing="0" styleClass="auth-card"
+          maxWidth="340" maxHeight="540">
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="6" styleClass="auth-header">
+            <Label text="FSC" styleClass="auth-logo"/>
+            <Label text="REGISTER" styleClass="auth-title"/>
+            <Label text="Create a new account" styleClass="auth-subtitle"/>
+        </VBox>
+
+        <!-- Form -->
+        <VBox spacing="12" styleClass="auth-form">
+            <TextField fx:id="firstNameField"  promptText="First Name"       styleClass="auth-field"/>
+            <TextField fx:id="lastNameField"   promptText="Last Name"        styleClass="auth-field"/>
+            <TextField fx:id="emailField"      promptText="Email"            styleClass="auth-field"/>
+            <TextField fx:id="phoneField"      promptText="Phone Number"     styleClass="auth-field"/>
+            <PasswordField fx:id="passwordField"   promptText="Password"     styleClass="auth-field"/>
+            <PasswordField fx:id="confirmPassField" promptText="Confirm Password" styleClass="auth-field"/>
+            <Label fx:id="errorLabel" styleClass="auth-error" text="" wrapText="true"/>
+            <Button text="Create Account" maxWidth="Infinity" prefHeight="42"
+                    onAction="#handleRegister" styleClass="auth-btn"/>
+            <Button text="Back" maxWidth="Infinity" prefHeight="36"
+                    onAction="#handleBack" styleClass="auth-btn-secondary"/>
+        </VBox>
+
+    </VBox>
+</StackPane>

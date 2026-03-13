@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.csc325_firebase_webview_auth.view.LoginController"
+           prefWidth="420" prefHeight="520"
+           stylesheets="@../Splash.css"
+           styleClass="auth-root">
+
+    <VBox alignment="CENTER" spacing="0" styleClass="auth-card"
+          maxWidth="340" maxHeight="440">
+
+        <!-- Header -->
+        <VBox alignment="CENTER" spacing="6" styleClass="auth-header">
+            <Label text="FSC" styleClass="auth-logo"/>
+            <Label text="SIGN IN" styleClass="auth-title"/>
+            <Label text="Student Records System" styleClass="auth-subtitle"/>
+        </VBox>
+
+        <!-- Form -->
+        <VBox spacing="12" styleClass="auth-form">
+            <TextField fx:id="emailField" promptText="Email" styleClass="auth-field"/>
+            <PasswordField fx:id="passwordField" promptText="Password" styleClass="auth-field"/>
+            <Label fx:id="errorLabel" styleClass="auth-error" text="" wrapText="true"/>
+            <Button text="Sign In" maxWidth="Infinity" prefHeight="42"
+                    onAction="#handleLogin" styleClass="auth-btn"/>
+            <Button text="Back" maxWidth="Infinity" prefHeight="36"
+                    onAction="#handleBack" styleClass="auth-btn-secondary"/>
+        </VBox>
+
+    </VBox>
+</StackPane>

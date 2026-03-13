@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.csc325_firebase_webview_auth.view.AccessFBView"
+            prefWidth="960" prefHeight="660"
+            stylesheets="@../Splash.css"
+            styleClass="main-root">
+
+    <!-- TOP MENU BAR -->
+    <top>
+        <MenuBar styleClass="menu-bar">
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="Sign In"   onAction="#menuSignIn"/>
+                        <MenuItem text="Register"  onAction="#menuRegister"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Close"     onAction="#menuClose"/>
+                    </items>
+                </Menu>
+                <Menu text="Edit">
+                    <items>
+                        <MenuItem text="Clear Fields" onAction="#clearFields"/>
+                        <MenuItem text="Delete Row"   onAction="#deleteRecord"/>
+                    </items>
+                </Menu>
+                <Menu text="Theme">
+                    <items>
+                        <MenuItem text="Default"/>
+                    </items>
+                </Menu>
+                <Menu text="Help">
+                    <items>
+                        <MenuItem text="About" onAction="#menuAbout"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- CENTER: sidebar + table -->
+    <center>
+        <HBox spacing="0">
+            <!-- LEFT SIDEBAR -->
+            <VBox prefWidth="145" styleClass="sidebar" alignment="TOP_CENTER">
+                <padding><Insets top="20" left="10" right="10" bottom="10"/></padding>
+                <StackPane styleClass="profile-box" prefWidth="110" prefHeight="110">
+                    <ImageView fitWidth="100" fitHeight="100" preserveRatio="true" pickOnBounds="true">
+                        <image><Image url="@profile_empty.png"/></image>
+                    </ImageView>
+                </StackPane>
+            </VBox>
+
+            <!-- TABLE VIEW -->
+            <TableView fx:id="tableView" HBox.hgrow="ALWAYS" styleClass="main-table">
+                <columns>
+                    <TableColumn fx:id="colId"         text="ID"         prefWidth="60"/>
+                    <TableColumn fx:id="colFirstName"  text="First Name" prefWidth="130"/>
+                    <TableColumn fx:id="colLastName"   text="Last Name"  prefWidth="130"/>
+                    <TableColumn fx:id="colDepartment" text="Department" prefWidth="140"/>
+                    <TableColumn fx:id="colMajor"      text="Major"      prefWidth="120"/>
+                    <TableColumn fx:id="colEmail"      text="Email"      prefWidth="150"/>
+                </columns>
+                <placeholder>
+                    <Label text="No content in table" styleClass="table-placeholder"/>
+                </placeholder>
+            </TableView>
+        </HBox>
+    </center>
+
+    <!-- RIGHT PANEL -->
+    <right>
+        <VBox prefWidth="215" spacing="10" styleClass="right-panel">
+            <padding><Insets top="15" left="10" right="10" bottom="15"/></padding>
+
+            <TextField fx:id="nameField"       promptText="First Name"  styleClass="form-field-highlight"/>
+            <TextField fx:id="lastNameField"   promptText="Last Name"   styleClass="form-field"/>
+            <TextField fx:id="departmentField" promptText="Department"  styleClass="form-field"/>
+            <TextField fx:id="majorField"      promptText="Major"       styleClass="form-field"/>
+            <TextField fx:id="emailField"      promptText="Email"       styleClass="form-field"/>
+            <TextField fx:id="imageURLField"   promptText="imageURL"    styleClass="form-field"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="clearButton"  text="Clear"  maxWidth="Infinity" prefHeight="44"
+                    onAction="#clearFields"   styleClass="action-btn"/>
+            <Button fx:id="writeButton"  text="Add"    maxWidth="Infinity" prefHeight="44"
+                    onAction="#addRecord"     styleClass="action-btn"/>
+            <Button fx:id="deleteButton" text="Delete" maxWidth="Infinity" prefHeight="44"
+                    onAction="#deleteRecord"  styleClass="action-btn"/>
+            <Button fx:id="editButton"   text="Edit"   maxWidth="Infinity" prefHeight="44"
+                    onAction="#editRecord"    styleClass="action-btn"/>
+        </VBox>
+    </right>
+
+    <!-- BOTTOM STATUS BAR -->
+    <bottom>
+        <HBox styleClass="status-bar" prefHeight="22" alignment="CENTER_LEFT">
+            <padding><Insets left="8"/></padding>
+            <Label fx:id="statusLabel" text="Ready" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
